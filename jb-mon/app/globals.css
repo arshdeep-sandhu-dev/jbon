@@ -1,0 +1,93 @@
+@import "tailwindcss";
+
+@theme inline {
+  /* Colors */
+  --color-green: #1B4332;
+  --color-green-mid: #2D6A4F;
+  --color-green-light: #40916C;
+  --color-orange: #F4631E;
+  --color-orange-light: #FF8C42;
+  --color-cream: #FFF8EE;
+  --color-gold: #F6C90E;
+  --color-charcoal: #1A1A2E;
+  --color-warm: #FEFAF5;
+
+  /* Fonts */
+  --font-display: var(--font-syne), sans-serif;
+  --font-body: var(--font-plus-jakarta-sans), sans-serif;
+  --font-thai: var(--font-noto-sans-thai), sans-serif;
+
+  /* Animations */
+  --animate-marquee: marquee 25s linear infinite;
+  --animate-float: float 3s ease-in-out infinite;
+  --animate-pulse-slow: pulse 3s ease-in-out infinite;
+  --animate-wiggle: wiggle 1s ease-in-out infinite;
+
+  @keyframes marquee {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+  }
+
+  @keyframes float {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-12px); }
+  }
+
+  @keyframes wiggle {
+    0%, 100% { transform: rotate(-3deg); }
+    50% { transform: rotate(3deg); }
+  }
+}
+
+:root {
+  --green: #1B4332;
+  --green-mid: #2D6A4F;
+  --green-light: #40916C;
+  --orange: #F4631E;
+  --orange-light: #FF8C42;
+  --cream: #FFF8EE;
+  --gold: #F6C90E;
+  --charcoal: #1A1A2E;
+  --warm: #FEFAF5;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--green);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--orange);
+  border-radius: 5px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--orange-light);
+}
+
+/* Selection */
+::selection {
+  background: var(--orange);
+  color: white;
+}
+
+body {
+  background-color: var(--cream);
+  color: var(--charcoal);
+  font-family: var(--font-body);
+  background-image: repeating-linear-gradient(
+    45deg,
+    rgba(27, 67, 50, 0.03) 0px,
+    rgba(27, 67, 50, 0.03) 1px,
+    transparent 1px,
+    transparent 10px
+  );
+}
